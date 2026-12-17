@@ -1,4 +1,5 @@
 import os
+import io
 from pypdf import PdfReader
 import chromadb
 from openai import OpenAI
@@ -36,7 +37,9 @@ def get_llm():
     return _llm
 
 
-def extract_pdf_text(path_or_bytes, filename="doc.pdf"):
+def extract_pdf_text(path_or_bytes):
+    if isinstance(path_or_bytes, bytes):
+        path_or_bytes = io.BytesIO(path_or_bytes)
     reader = PdfReader(path_or_bytes)
     text = ""
     for page in reader.pages:
