@@ -22,9 +22,12 @@ def health():
 
 @app.post("/upload")
 async def upload_pdf(file: UploadFile = File(...)):
-    data = await file.read()
-    result = rag.ingest_pdf(data, file.filename)
-    return {"filename": file.filename, **result}
+    try:
+        data = await file.read()
+        result = rag.ingest_pdf(data, file.filename)
+        return {"filename": file.filename, **result}
+    except Exception as e:
+        return {"filename": file.filename, "chunks": 0, "message": f"Error: {e}"}
 
 
 @app.post("/ask")
