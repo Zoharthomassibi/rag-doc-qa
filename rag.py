@@ -1,14 +1,14 @@
 import os
 from pypdf import PdfReader
 import chromadb
-from groq import Groq
+from openai import OpenAI
 
 CHROMA_DIR = os.getenv("CHROMA_DIR", "./chroma_db")
 COLLECTION_NAME = "documents"
 
 _client = None
 _collection = None
-_groq = None
+_llm = None
 
 
 def get_chroma():
@@ -19,14 +19,21 @@ def get_chroma():
     return _collection
 
 
-def get_groq():
-    global _groq
-    if _groq is None:
-        key = os.getenv("GROQ_API_KEY")
+def get_llm():
+    global _llm
+    if _llm is None:
+        key = os.getenv("OPENROUTER_API_KEY")
         if not key:
-            raise RuntimeError("GROQ_API_KEY not set")
-        _groq = Groq(api_key=key)
-    return _groq
+            raise RuntimeError("OPENROUTER_API_KEY not set")
+        _llm = OpenAI(
+            api_key=key,
+            base_url="https://openrouter.ai/api/v1",
+            default_headers={
+                "HTTP-Referer": "https://rag-doc-qa.onrender.com",
+                "X-OpenRouter-Title": "RAG Document Q&A",
+            },
+        )
+    return _llm
 
 
 def extract_pdf_text(path_or_bytes, filename="doc.pdf"):
@@ -69,6 +76,21 @@ def ingest_pdf(file_bytes, filename):
     col.add(documents=chunks, ids=ids, metadatas=metadatas)
     return {"chunks": len(chunks), "source": filename}
 
+def get_llm():
+    global _llm
+    if _llm is None:
+        key = os.getenv("OPENROUTER_API_KEY")
+        if not key:
+            raise RuntimeError("OPENROUTER_API_KEY not set")
+        _llm = OpenAI(
+            api_key=key,
+            base_url="https://openrouter.ai/api/v1",
+            default_headers={
+                "HTTP-Referer": "https://rag-doc-qa.onrender.com",
+                "X-OpenRouter-Title": "RAG Document Q&A",
+            },
+        )
+    return _llm
 
 def ask(question, top_k=4):
     col = get_chroma()
@@ -95,9 +117,9 @@ Question: {question}
 
 Answer:"""
 
-    client = get_groq()
+    client = get_llm()
     resp = client.chat.completions.create(
-        model="llama3-8b-8192",
+        model="meta-llama/llama-3.3-70b-instruct:free",
         messages=[{"role": "user", "content": prompt}],
         temperature=0.2,
     )
