@@ -36,3 +36,6 @@ Python · FastAPI · ChromaDB · pypdf · Groq · Llama3-8b · Docker · Render
 
 ```bash
 docker-compose up --build
+```
+
+<img width="1528" height="567" alt="image" src="https://github.com/user-attachments/assets/fa94f1b6-c236-4e6d-84c1-c91726fffd80" />
