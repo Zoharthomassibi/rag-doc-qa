@@ -1,8 +1,9 @@
 # RAG Document Q&A
 
-🔗 **Live App:** https://rag-doc-qa-xxxx.onrender.com  
-📘 **API Docs:** https://rag-doc-qa-xxxx.onrender.com/docs  
-❤️ **Health:** https://rag-doc-qa-xxxx.onrender.com/health
+
+🔗 **Live App:** https://rag-doc-qa-9sag.onrender.com/  
+📘 **API Docs:** https://rag-doc-qa-9sag.onrender.com/docs  
+❤️ **Health:** https://rag-doc-qa-9sag.onrender.com/health
 
 > Free tier note: first request after inactivity may take ~50 seconds to wake.
 
